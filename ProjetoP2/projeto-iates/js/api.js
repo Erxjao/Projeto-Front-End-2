@@ -75,3 +75,26 @@ function validarUsuario(objLoginSenha) {
 
     return retorno;
 }
+
+// Função limpa sem efeitos colaterais
+function carregarMensagensAPI() {
+    var mensagens = [];
+    
+    $.ajax({
+        url: 'https://app-p2-js-ce71c114995f.herokuapp.com/mensagens',
+        method: 'GET',
+        dataType: 'json',
+        async: false,
+        success: function(data) {
+            if (data && Array.isArray(data)) {
+                mensagens = data;
+            }
+        },
+        error: function() {
+            console.log('Erro ao carregar mensagens');
+            mensagens = [];
+        }
+    });
+    
+    return mensagens;
+}
